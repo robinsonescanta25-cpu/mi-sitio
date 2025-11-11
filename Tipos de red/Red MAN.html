@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Una red MAN</title>
+
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Estilos CSS internos -->
+    <style>
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            color: #f0f0f0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .contenido {
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0,255,255,0.4);
+            max-width: 850px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #00e6e6;
+        }
+
+        img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 15px rgba(0,255,255,0.2);
+        }
+
+        .texto-visible {
+            font-size: 18px;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        button {
+            background-color: #00bcd4;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 10px 20px;
+            font-size: 16px;
+            margin-top: 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #0097a7;
+        }
+
+        #indicadorLectura {
+            margin-top: 10px;
+            color: cyan;
+            display: none;
+        }
+
+        .boton-regresar img {
+            margin-top: 25px;
+            height: 50px;
+            width: 50px;
+            filter: drop-shadow(0 0 5px cyan);
+        }
+
+        @media (max-width: 600px) {
+            .contenido {
+                padding: 20px;
+                font-size: 16px;
+            }
+
+            button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="contenido">
+        <h2>LA RED MAN</h2>
+
+        <img src="red MAN.jpg" alt="Computadora">
+
+        <button onclick="leerTexto()" id="botonLectura"><i class="fas fa-volume-up"></i> Escuchar lectura</button>
+        <div id="indicadorLectura">🔊 Leyendo...</div>
+
+        <div class="texto-visible" id="textoContenido">
+            Una red de área metropolitana (MAN) es una red informática que conecta los ordenadores de un área metropolitana,
+            que puede ser una gran ciudad, varias ciudades y pueblos, o cualquier zona grande con varios edificios. 
+            Una MAN es mayor que una red de área local (LAN), pero menor que una red de área amplia (WAN).
+            Las MAN no tienen por qué estar en zonas urbanas; el término "metropolitano" implica el tamaño de la red,
+            no el tamaño de la población de la zona a la que sirve.
+            Al igual que las WAN, una MAN está formada por LAN interconectadas. Como las MAN son más pequeñas,
+            suelen ser más eficientes que las WAN, ya que los datos no tienen que recorrer grandes distancias. 
+            Las MAN suelen combinar las redes de varias organizaciones, en lugar de ser gestionadas por una sola organización.
+
+            La mayoría de las MAN utilizan cables de fibra óptica para formar conexiones entre las LAN.
+            Con frecuencia, una MAN funcionará con fibra oscura: cables de fibra óptica que no se han 
+            utilizado anteriormente y que son capaces de cargar con tráfico. Estos cables de fibra óptica
+            pueden ser alquilados a proveedores de servicios de Internet (ISP) del sector privado.
+
+            En algunos casos, este modelo se invierte: un gobierno municipal crea y mantiene una red
+             metropolitana de fibra óptica, y luego alquila la fibra oscura a empresas privadas.
+        </div>
+        <a href="https://youtu.be/kUZ9M_0AHTo" target="_blank">Ver video sobre que es una Red MAN</a>
+        <div class="boton-regresar">
+            <a href="tipos de red .html" title="Volver al menú">
+                <img src="home.gif" alt="Botón Regresar">
+            </a>
+        </div>
+    </div>
+
+    <!-- Scripts JS -->
+    <script>
+        let leyendo = false;
+        let voz;
+
+        function leerTexto() {
+            const texto = document.getElementById("textoContenido").innerText;
+            const boton = document.getElementById("botonLectura");
+            const indicador = document.getElementById("indicadorLectura");
+
+            if (!leyendo) {
+                voz = new SpeechSynthesisUtterance(texto);
+                voz.lang = 'es-ES';
+
+                voz.onstart = () => {
+                    indicador.style.display = "block";
+                };
+
+                voz.onend = () => {
+                    leyendo = false;
+                    boton.textContent = "Escuchar lectura";
+                    indicador.style.display = "none";
+                };
+
+                speechSynthesis.speak(voz);
+                leyendo = true;
+                boton.textContent = "Detener lectura";
+            } else {
+                speechSynthesis.cancel();
+                leyendo = false;
+                boton.textContent = "Escuchar lectura";
+                indicador.style.display = "none";
+            }
+        }
+
+        // Efecto de máquina de escribir
+        window.onload = function() {
+            const texto = document.getElementById("textoContenido");
+            const original = texto.innerHTML;
+            texto.innerHTML = "";
+            let i = 0;
+            const escribir = () => {
+                if (i < original.length) {
+                    texto.innerHTML += original.charAt(i);
+                    i++;
+                    setTimeout(escribir, 8);
+                }
+            };
+            escribir();
+        }
+    </script>
+</body>
+</html>

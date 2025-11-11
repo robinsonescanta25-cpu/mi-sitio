@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>La red WAN</title>
+    <link rel="stylesheet" href="fondowan.css">
+</head>
+<body>
+    <div class="contenido">
+        <h2>La red WAN</h2>
+
+        <div class="galeria-horizontal">
+            <img src="wan1.jpg" alt="17" height="200" width="200" style="display: none;">
+            <img src="wan2.jpg" alt="14" height="200" width="200" style="display: none;">
+            <img src="wan3.jpg" alt="inventos" height="200" width="200" style="display: none;">
+            <img src="wan4.jpg" alt="tec" height="200" width="200" style="display: none;">
+            <div id="mensajeR" class="mensaje-r">💡 Presiona la tecla R para ver cada una de las imágenes</div>
+        </div>
+
+        <button onclick="leerTexto()" id="botonLectura"><i class="fas fa-volume-up"></i> Escuchar lectura</button>
+        <div id="indicadorLectura">🔊 Leyendo...</div>
+
+        <div class="texto-visible" id="textoContenido">
+            Una red WAN (Red de Área Amplia) se caracteriza por su extensa cobertura geográfica, que puede abarcar ciudades, 
+            países o incluso continentes, conectando múltiples redes de área local (LAN). Utiliza tecnologías como fibra óptica,
+            satélite, y líneas alquiladas, opera sobre diferentes capas del modelo OSI, conecta redes a través de enrutadores,
+             y puede ser pública (como Internet) o privada para empresas. 
+            Características principales
+            Gran área geográfica: Conecta redes y usuarios dispersos geográficamente, a diferencia de una red de área local (LAN) que cubre una zona más pequeña.
+            Conexión de redes: Su función principal es conectar redes más pequeñas (como LANs) entre sí.
+            Tecnologías de transmisión: Utiliza diversos medios para transmitir datos a larga distancia, como:
+            Líneas alquiladas: Conexiones privadas dedicadas a través de proveedores de servicios.
+            Fibra óptica: Transmite datos a alta velocidad a través de pulsos de luz.
+            Satélite: Ideal para áreas remotas o con difícil acceso terrestre.
+            Componentes clave:
+            Enrutadores: Dispositivos que dirigen el tráfico entre redes.
+            Hosts: Máquinas que ejecutan programas de usuario.
+            Tipos:
+            WAN pública: Red de acceso público, como Internet.
+            WAN privada: Red gestionada por una organización para conectar sus propias sucursales de forma segura.
+            Velocidad: Generalmente es más lenta que una LAN debido a las largas distancias y la mayor congestión, 
+            aunque las velocidades pueden ser muy altas en conexiones modernas.
+            Propósito: Su uso es común en entornos empresariales para conectar sucursales, centros de datos 
+            y empleados remotos, mejorando la productividad y la continuidad del negocio.    
+        </div>
+
+        <a href="https://youtu.be/R6NGSRZ5Dpw" target="_blank">Ver video sobre que es una Red WAN</a>
+
+        <div class="boton-regresar">
+            <a href="tipos de red .html" title="Volver al menú">
+                <img src="home.gif" alt="Botón Regresar" height="50" width="50">
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const imagenes = document.querySelectorAll('.contenido img');
+        let indice = 0;
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key.toLowerCase() === 'r') {
+                if (indice < imagenes.length) {
+                    imagenes[indice].style.display = 'inline';
+                    indice++;
+                }
+            }
+        });
+
+        let leyendo = false;
+        let voz;
+
+        function leerTexto() {
+            const texto = document.getElementById("textoContenido").innerText;
+            const boton = document.getElementById("botonLectura");
+            const indicador = document.getElementById("indicadorLectura");
+
+            if (!leyendo) {
+                voz = new SpeechSynthesisUtterance(texto);
+                voz.lang = 'es-ES';
+
+                voz.onstart = () => {
+                    indicador.style.display = "block";
+                };
+
+                voz.onend = () => {
+                    leyendo = false;
+                    boton.textContent = "Escuchar lectura";
+                    indicador.style.display = "none";
+                };
+
+                speechSynthesis.speak(voz);
+                leyendo = true;
+                boton.textContent = "Detener lectura";
+            } else {
+                speechSynthesis.cancel();
+                leyendo = false;
+                boton.textContent = "Escuchar lectura";
+                indicador.style.display = "none";
+            }
+        }
+
+        // Efecto de máquina de escribir
+        window.onload = function() {
+            const texto = document.getElementById("textoContenido");
+            const original = texto.innerHTML;
+            texto.innerHTML = "";
+            let i = 0;
+            const escribir = () => {
+                if (i < original.length) {
+                    texto.innerHTML += original.charAt(i);
+                    i++;
+                    setTimeout(escribir, 8);
+                }
+            };
+            escribir();
+        };
+    </script>
+</body>
+</html>

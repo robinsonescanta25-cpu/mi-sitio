@@ -1,0 +1,26 @@
+<html>
+  <html lang="es">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <title>Tipos de redes</title>
+      <link rel="stylesheet" href="PRINCIPAL.css" />
+      <link rel="shortcut icon" type="image/x icon" href="principalR.ico">
+
+    </head>
+    <body>
+      <div class="space-background">
+        <nav class="navbar">
+          <ul>
+            <li><a href="Red LAN.html"> LAN</a></li>
+            <li><a href="Red MAN.html"> MAN</a></li>
+            <li><a href="Red WAN.html">WAN</a></li>
+            <li><a href="Red WLAN.html">WLAN</a></li>
+          </ul>
+        </nav>
+      </div>
+    
+      <script src="script.js"></script>
+    </body>
+    </html>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>La red LWAN</title>
+    <link rel="stylesheet" href="fondowan.css">
+</head>
+<body>
+    <div class="contenido">
+        <h2>La red LWAN</h2>
+
+        <div class="galeria-horizontal">
+            <img src="wlan1.jpg" alt="17" height="200" width="200" style="display: none;">
+            <img src="wlan2.jpg" alt="14" height="200" width="200" style="display: none;">
+            <img src="wlan3.jpg" alt="inventos" height="200" width="200" style="display: none;">
+            <img src="wlan4.jpg" alt="tec" height="200" width="200" style="display: none;">
+            <div id="mensajeR" class="mensaje-r">Presione R para ver cada una de las imágenes</div>
+        </div>
+
+        <button onclick="leerTexto()" id="botonLectura"><i class="fas fa-volume-up"></i> Escuchar lectura</button>
+        <div id="indicadorLectura">🔊 Leyendo...</div>
+
+        <div class="texto-visible" id="textoContenido">
+            Una WLAN, o red de área local inalámbrica, es una red de computadoras que utiliza ondas de radio para conectar dispositivos 
+            dentro de un área limitada, como un hogar, una oficina o un campus, en lugar de depender de cables físicos. El estándar más
+             común para crear una WLAN es el Wi-Fi, que utiliza los protocolos IEEE 802.11 para permitir la comunicación inalámbrica a 
+             través de puntos de acceso. 
+            Características principales
+            Conexión inalámbrica: Utiliza señales de radio (frecuencias de radio) para transferir datos entre dispositivos, como ordenadores portátiles, smartphones y tabletas. 
+            Alcance limitado: Opera dentro de un área geográfica reducida para mantener la señal y el rendimiento. 
+            Flexibilidad y movilidad: Permite a los usuarios conectarse y moverse libremente dentro del área de cobertura de la red, a diferencia de las redes cableadas. 
+            Tecnología subyacente: Aunque comúnmente se asocia con Wi-Fi, WLAN es el término genérico para este tipo de red. 
+            Wi-Fi es una marca de la tecnología WLAN que cumple con las especificaciones IEEE 802.11. 
+            Punto de acceso: Un dispositivo crucial que conecta los dispositivos inalámbricos a la red y, a menudo, a Internet a través de una conexión por cable. 
+            Ventajas
+            Movilidad: Los usuarios pueden moverse libremente sin perder la conexión.
+            Instalación sencilla: Requiere menos cableado, lo que facilita su instalación y reduce costos.
+            Escalabilidad: Es fácil agregar o quitar dispositivos de la red y ampliar la cobertura con puntos de acceso adicionales. 
+            Desventajas
+            Velocidad: Generalmente son más lentas que las conexiones LAN cableadas. 
+            Seguridad: Son más vulnerables a accesos no autorizados si no se configuran de manera segura.    
+        </div>
+
+        <a href="https://youtu.be/wH8sKamsPHc" target="_blank">Ver video sobre que es una Red WLAN</a>
+
+        <div class="boton-regresar">
+            <a href="tipos de red .html" title="Volver al menú">
+                <img src="home.gif" alt="Botón Regresar" height="50" width="50">
+            </a>
+        </div>
+    </div>
+
+    <script>
+        const imagenes = document.querySelectorAll('.contenido img');
+        let indice = 0;
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key.toLowerCase() === 'r') {
+                if (indice < imagenes.length) {
+                    imagenes[indice].style.display = 'inline';
+                    indice++;
+                }
+            }
+        });
+
+        let leyendo = false;
+        let voz;
+
+        function leerTexto() {
+            const texto = document.getElementById("textoContenido").innerText;
+            const boton = document.getElementById("botonLectura");
+            const indicador = document.getElementById("indicadorLectura");
+
+            if (!leyendo) {
+                voz = new SpeechSynthesisUtterance(texto);
+                voz.lang = 'es-ES';
+
+                voz.onstart = () => {
+                    indicador.style.display = "block";
+                };
+
+                voz.onend = () => {
+                    leyendo = false;
+                    boton.textContent = "Escuchar lectura";
+                    indicador.style.display = "none";
+                };
+
+                speechSynthesis.speak(voz);
+                leyendo = true;
+                boton.textContent = "Detener lectura";
+            } else {
+                speechSynthesis.cancel();
+                leyendo = false;
+                boton.textContent = "Escuchar lectura";
+                indicador.style.display = "none";
+            }
+        }
+
+        // Efecto de máquina de escribir
+        window.onload = function() {
+            const texto = document.getElementById("textoContenido");
+            const original = texto.innerHTML;
+            texto.innerHTML = "";
+            let i = 0;
+            const escribir = () => {
+                if (i < original.length) {
+                    texto.innerHTML += original.charAt(i);
+                    i++;
+                    setTimeout(escribir, 8);
+                }
+            };
+            escribir();
+        };
+    </script>
+</body>
+</html>
